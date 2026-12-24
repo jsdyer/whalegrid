@@ -1,0 +1,84 @@
+issued,notice_type,temporary_grids,seasonal_grids,revocation_grids,planned_revocation_grids,review,source_url
+2026-03-26,fishery_measures,,,,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0326-eng.html
+2026-04-22,traffic_measures,,,,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0422-tc-eng.html
+2026-04-29,temporary,HE48 HE49 HE50 HF48 HF49 HF50 HG48 HG49 HG50,,,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0429-eng.html
+2026-05-06,temporary,GT36 GT37 GT38 GU36 GU37 GU38 GV36 GV37 GV38 GV43 GV44 GV45 GW43 GW44 GW45 GW48 GW49 GW50 GX43 GX44 GX45 GX48 GX49 GX50 GY48 GY49 GY50,,,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0506-eng.html
+2026-05-07,temporary,GS36 GS37 GS38,,,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0507-eng.html
+2026-05-08,temporary,HA44 HA45 HA46 HB44 HB45 HB46 HC44 HC45 HC46,,,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0508-eng.html
+2026-05-12,revocation,,,HE48 HE49 HE50 HF48 HF49 HF50 HG48 HG49 HG50,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0512-eng.html
+2026-05-19,temporary,GV42 GW42 GX42 GY42 GY43 GY44 GZ42 GZ43 GZ44 HD53 HD54 HD55 HE48 HE49 HE50 HE53 HE54 HE55 HF48 HF49 HF50 HF53 HF54 HF55 HG48 HG49 HG50,,,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0519-eng.html
+2026-05-20,revocation,,,GV36,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0520-eng.html
+2026-05-21,temporary,GZ45 GZ46 GZ47 HA47 HB47 HC47,,,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0521-eng.html
+2026-05-25,temporary|revocation,GX37 GX38 GX39 GX41 GY37 GY38 GY39 GY41 GY45 GZ37 GZ38 GZ39 GZ41 HA42 HA43,,GW50 GX48 GX49 GX50 GY49 GY50,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0525-eng.html
+2026-06-01,temporary|seasonal|revocation,GU39 GV39 GW37 GW38 GW39,HA44 HA45 HA46 HB44 HB45 HB46 HC44 HC45 HC46,GS36 GS37 GS38 GT36 GT37 GT38 GU36 GW48 GW49 GY48 HE48 HE49 HE50 HF48 HF49 HF50 HG48 HG49 HG50,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0601-eng.html
+2026-06-02,revocation,,,GV42 GV43 GV44 GW42 GX42 HD53 HD54 HD55 HE53 HE54 HE55 HF53 HF54 HF55,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0602-eng.html
+2026-06-03,temporary|seasonal,GV43 GV44 GX40 GY40 GZ40 HB42 HB43 HC42 HC43,GW43 GW44 GX38 GX39 GX43 GX44 GY38 GY39 GZ38 GZ39 HA42 HA43,,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0603-eng.html
+2026-06-04,temporary|seasonal,GY46 GY47,GX37 GY37 GY45 GZ37 GZ45 GZ46 GZ47 HA47,,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0604-eng.html
+2026-06-08,temporary|seasonal,GW40 GW41 GX42 HA37 HA38 HA39 HA40 HD53 HD54 HD55 HE48 HE49 HE50 HE53 HE54 HE55 HF48 HF49 HF50 HF53 HF54 HF55 HG48 HG49 HG50,GX41 GY41 GY42 GZ41 GZ42,,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0608-eng.html
+2026-06-09,temporary,GY35 GY36 GZ35 GZ36 HA35 HA36 HA41 HB37 HB38 HB39 HB40 HB41 HC38 HC39 HC40 HC41 HD38 HD39 HD40,,,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0609-eng.html
+2026-06-10,temporary|seasonal,GX35 GX36 GZ34 HA34 HB34 HB35 HB36,GW37 GW38 GW39,,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0610-eng.html
+2026-06-11,temporary|revocation,GY48 GZ48 HA48 HB48,,HC47,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0611-eng.html
+2026-06-12,temporary|seasonal|revocation,GW36,GV43 GV44 GV45 GW45 GX45,GZ43 GZ44,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0612-eng.html
+2026-06-15,seasonal,,HE48 HE49 HE50 HF48 HF49 HF50 HG48 HG49 HG50,,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0615-eng.html
+2026-06-15,marine_activation,,,,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0615-tc-eng.html
+2026-06-17,seasonal|revocation,,GY35 GY36 GZ35 GZ36 HA35 HA36 HA37 HB37 HD53 HD54 HD55 HE53 HE54 HE55 HF53 HF54 HF55,GX40 GY40 GZ40,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0617-eng.html
+2026-06-18,temporary|seasonal,HD46 HD47 HD48 HE46 HE47 HF46 HF47,HB35 HB36,,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0618-eng.html
+2026-06-19,revocation,,,GU37 GU38 GU39 GV37 GV38 GV39 GY43 GY44,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0619-eng.html
+2026-06-22,temporary|seasonal|revocation,GK32 GK33 GK34 GL31 GL32 GL33 GL34 GM31 GM32 GM33 GM34 GN31 GN32 GN33,GX36,HB42 HB43 HC42 HC43,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0622-eng.html
+2026-06-23,temporary|seasonal|revocation,GV33 GV34 GV35 GV36 GV37 GW33 GW34 GW35 GX33 GX34,GW36 GX35,GW40 GW41 GY46 GY47 HA39 HA40,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0623-eng.html
+2026-06-24,temporary,GW31 GX29 GX30 GX31 GY29 GY30 GY31,,,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0624-eng.html
+2026-06-26,temporary|revocation,GK31,,GZ34 HA34 HA41 HB34 HB38 HB39 HB40 HB41 HC38 HC39 HC40 HC41,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0626-eng.html
+2026-06-29,temporary,GR40 GR41 GR42 GS40 GS41 GS42 GT40 GT41 GT42 IC23 IC24 IC25 ID23 ID24 ID25 IE23 IE24 IE25,,,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0629-eng.html
+2026-06-30,temporary|seasonal,GN34,GK32 GK33 GK34 GL32 GL33 GL34 GM32 GM33 GM34 GN32 GN33 HA38,,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0630-eng.html
+2026-07-02,temporary|seasonal|revocation,GK35 GL35 GM35,GV33 GV34 GV35 GV36 GW33 GW34 GW35 GX33 GX34,GX42,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0702-eng.html
+2026-07-03,temporary,GS44 GS45 GS46 GS47 GT44 GT45 GT46 GT47 GU44 GU45 GU46 GU47,,,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0703-eng.html
+2026-07-06,temporary|seasonal,GL30 GM30 GN30 GV38 GV39 GV40 GW40 GX40 HE33 HE34 HE35 HF33 HF34 HF35 HG33 HG34 HG35,GK31 GL31 GM31 GN31 GV37,,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0706-eng.html
+2026-07-07,temporary|revocation,HA39 HB38 HB39 HD41 HD42 HD43 HE41 HE42 HE43 HF41 HF42 HF43,,HD53 HD54 HD55 HE53 HE54 HE55 HF53 HF54 HF55,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0707-eng.html
+2026-07-08,temporary,GZ40 HA40 HA41 HB40 HB41 HC39 HC40 HC41,,,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0708-eng.html
+2026-07-09,temporary,HC38,,,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0709-eng.html
+2026-07-10,temporary|revocation,HC36 HC37 HD36 HD37,,HE33 HE34 HE35 HF33 HF34 HF35 HG33 HG34 HG35,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0710-eng.html
+2026-07-13,seasonal|revocation,,GK35 GL35 GM35,GW31 GX29 GX30 GX31 GY29 GY30 GY31 GY48 GZ48 HA48 HB47 HB48 HD46 HD47 HD48 HE46 HE47 HF46 HF47 IC23 IC24 IC25 ID23 ID24 ID25 IE23 IE24 IE25,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0713-eng.html
+2026-07-20,revocation,,,GR40 GR41 GR42 GS40 GS41 GS42 GT40 GT41 GT42 GU44 GU45 GV38 GV39 GV40 GW40 GX40,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0720-eng.html
+2026-07-22,revocation,,,GL30 GM30 GN30,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0722-eng.html
+2026-07-24,revocation,,,GN34,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0724-eng.html
+2026-07-27,temporary|revocation,GK36 GL36 GM36 HA33 HA34 HB33 HB34 HC33 HC34 HC35,,GS44 GS45 GS46 GS47 GT44 GT45 GT46 GT47 GU46 GU47 HA41 HB41 HC41 HD36 HD41 HD42 HD43 HE41 HE42 HE43 HF41 HF42 HF43,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0727-eng.html
+2026-07-29,temporary,HD34 HD35,,,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0729-eng.html
+2026-07-30,temporary,HT21 HT22 HT23 HU21 HU22 HU23,,,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0730-eng.html
+2026-07-31,temporary,GK37 GK38 GL37 GL38 GM37 GM38,,,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0731-eng.html
+2026-08-04,temporary|seasonal,HT23 HU22 HU23,GK36 GL36 GM36,,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0804-eng.html
+2026-08-05,temporary,GN34 GN35 GN36 GO34 GO35 GO36 GP34 GP35 GP36,,,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0805-eng.html
+2026-08-07,seasonal,,HB33 HB34 HC33 HC34 HC35 HD34 HD35,,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0807-eng.html
+2026-08-10,temporary|seasonal|revocation,GP37 GP38 GP39 GQ37 GQ38 GQ39 GR37 GR38 GR39 GS43 GS44 GS45 GT43 GT44 GT45 GU43 GU44 GU45,HA33 HA34 HA39 HC36,GZ40 HA40 HB40 HC37 HC38 HC39 HC40 HD37 HD38 HD39 HD40 HT23 HU22 HU23,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0810-eng.html
+2026-08-11,seasonal,,HB38 HB39,,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0811-eng.html
+2026-08-12,seasonal,,GK37 GL37 GM37 GN34,,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0812-eng.html
+2026-08-13,temporary|revocation,GY40 GZ40 HA40 HA41 HB40,,HT21 HT22 HT23 HU21 HU22 HU23,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0813-eng.html
+2026-08-17,temporary|revocation,GT46 GT47 GT48 GT49 GU46 GU47 GU48 GU49 GV46 GV47 GV48 GV49,,GK38 GL38 GM38,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0817-eng.html
+2026-08-18,revocation,,,GN35 GN36 GO34 GO35 GO36 GP34 GP35 GP36,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0818-eng.html
+2026-08-24,revocation,,,GP37 GP38 GP39 GQ37 GQ38 GQ39 GR37 GR38 GR39 GS43 GS44 GS45 GT43 GT44 GT45 GU43 GU44 GU45,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0824-eng.html
+2026-08-26,temporary,GQ38 GQ39 GQ40 GR38 GR39 GR40 GS38 GS39 GS40,,,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0826-eng.html
+2026-08-31,temporary|revocation,GR41 GR42 GR43 GS41 GS42 GS43 GT41 GT42 GT43,,GT49 GU49 GV49 GY40 GZ40 HA40 HA41 HB40,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0831-eng.html
+2026-09-03,temporary,GR44 GS44 GT44,,,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0903-eng.html
+2026-09-10,temporary|revocation,GK22 GK23 GK24 GL22 GL23 GL24 GM22 GM23 GM24,,GQ38 GQ39 GQ40 GR38 GR39 GR40 GS38 GS39 GS40,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0910-eng.html
+2026-09-14,temporary|revocation,GL38 GL39 GL40 GM38 GM39 GM40 GN40 GT37 GT38 GT39 GU37 GU38 GU39 GV38 GV39,,GR41 GR42 GR43 GR44 GS41 GS42 GS43 GS44 GT41 GT42 GT43 GT44 GT46 GT47 GT48 GU46 GU47 GU48 GV46 GV47 GV48,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0914-eng.html
+2026-09-15,temporary,GO31 GO32 GO33 GP31 GP32 GP33 GQ31 GQ32 GQ33 GX40 GY40 GZ40,,,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0915-eng.html
+2026-09-16,temporary,GY43 GY44 GZ43 GZ44,,,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0916-eng.html
+2026-09-21,temporary,IB26 IB27 IC25 IC26 IC27 ID25 ID26 ID27,,,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0921-eng.html
+2026-09-23,temporary|seasonal,GL21 GM21 GN21 GN22 GN23 GQ37 GQ38 GQ39 GR37 GR38 GR39 GS37 GS38 GS39 IB28 IB29 IB30 IC28 IC29 IC30 ID28 ID29 ID30,GL22 GL23 GM22 GM23,,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0923-eng.html
+2026-09-24,temporary|revocation,GO34 GO35 GO36 GP34 GP35 GP36 GQ34 GQ35 GQ36,,GK22 GK23 GK24 GL24 GM24,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0924-eng.html
+2026-09-25,marine_repeal,,,,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0925-tc-eng.html
+2026-09-28,temporary|revocation,GL20 GM20 GN20,,GL38 GL39 GL40 GM38 GM39 GM40 GN40 GT37 GT38 GT39 GU37 GU38 GU39 GV38 GV39 GX40 GY40 GZ40,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0928-eng.html
+2026-09-29,revocation,,,GO31 GO32 GO33 GP31 GP32 GP33 GQ31 GQ32 GQ33,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0929-eng.html
+2026-10-01,temporary|revocation,GK23 GK24 GK25 GL24 GL25 GM24 GM25,,GY43 GY44 GZ43 GZ44,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/1001-eng.html
+2026-10-07,revocation,,,GL21 GM21 GN21 GN22 GN23 GO34 GO35 GO36 GP34 GP35 GP36 GQ34 GQ35 GQ36 GQ37 GQ38 GQ39 GR37 GR38 GR39 GS37 GS38 GS39,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/1007-eng.html
+2026-10-08,temporary|revocation,GU38 GU39 GU40 GV38 GV39 GV40 GW40,,IB26 IB27 IB28 IB29 IB30 IC25 IC26 IC27 IC28 IC29 IC30 ID25 ID26 ID27 ID28 ID29 ID30,,First action checked against notice body,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/1008-eng.html
+2026-10-09,temporary,GK30 GL30 GM30,,,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/1009-eng.html
+2026-10-13,temporary|revocation,GY43 GY44 GZ43 GZ44 HA41 HB41 HB42 HB43,,GK23 GK24 GK25 GL20 GL24 GL25 GM20 GM24 GM25 GN20,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/1013-eng.html
+2026-10-14,temporary,GN30 GN35 GW41 GX40 GY40,,,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/1014-eng.html
+2026-10-19,seasonal,,GL30 GM30,,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/1019-eng.html
+2026-10-22,temporary|seasonal|planned_revocation,HC41 HC42 HC43 HD41 HD42 HD43,HA41 HB41 HB42 HB43,,GU38 GU39 GU40 GV38 GV39 GV40 GW40,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/1022-eng.html
+2026-10-23,seasonal,,GK30,,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/1023-eng.html
+2026-10-28,temporary|revocation,IB27 IB28 IB29 IC27 IC28 IC29 ID27 ID28 ID29,,GN30 GN35 GW41 GX40 GY40 GY43 GY44 GZ43 GZ44,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/1028-eng.html
+2026-11-02,temporary,GZ40 HA40 HB40,,,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/1102-eng.html
+2026-11-09,revocation,,,HC41 HC42 HC43 HD41 HD42 HD43,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/1109-eng.html
+2026-11-13,area_revocation,,,,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/1113-eng.html
+2026-11-16,revocation,,,IB27 IB28 IB29 IC27 IC28 IC29 ID27 ID28 ID29,,,https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/1116-eng.html

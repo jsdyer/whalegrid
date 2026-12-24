@@ -1,0 +1,8 @@
+{
+  "programs": [
+    "refresh.py"
+  ],
+  "scope": "Fisheries and Oceans Canada publishes dated notices, grid references and selected boundary files.",
+  "selector": "notice",
+  "source": "https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/index-eng.html"
+}
