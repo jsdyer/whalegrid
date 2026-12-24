@@ -1,0 +1,10 @@
+{
+  "source": "https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/index-eng.html",
+  "captured_utc": "2026-12-24T22:06:09+00:00",
+  "source_sha256": "7a70ad0a654651261a133cf24411d7dd650961c228d00b0e568f99b7526dba64",
+  "csv_sha256": "d27d6cbb01e01551156a4bea49698094eb10a580385b6c0fc20933cc96c99392",
+  "rows": 83,
+  "first": "2026-03-26",
+  "last": "2026-11-16",
+  "file": "whale-notices-d27d6cbb01e0.csv"
+}
