@@ -1,4 +1,5 @@
-'use strict';
+import {types, grids, matchesNotice, forGrid, seasons} from './season.mjs';
+import {setup} from './replay.mjs';
 const $=id=>document.getElementById(id);
 const num=n=>n.toLocaleString('en-CA',{maximumFractionDigits:2});
 const date=s=>new Date(s.slice(0,10)+'T12:00:00Z').toLocaleDateString('en-CA',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
@@ -14,12 +15,11 @@ function download(file,rows){
 function draw(parent,name,attributes,text=''){const el=document.createElementNS('http://www.w3.org/2000/svg',name);for(const [k,v] of Object.entries(attributes))el.setAttribute(k,v);el.textContent=text;parent.append(el);return el}
 const {notices:all,geom,coast}=WHALES;
 const labels={temporary:'Temporary restriction',seasonal:'Seasonal restriction',revocation:'Revocation',planned_revocation:'Planned revocation',area_revocation:'Area-wide revocation',traffic_measures:'Traffic measures',fishery_measures:'Fishing measures',marine_activation:'Vessel restriction activated',marine_repeal:'Vessel order repealed',unclassified:'Review notice'};
-const types=r=>unique(r.notice_type.split('|'));
-const grids=r=>unique(Object.keys(r).filter(k=>k.endsWith('_grids')).flatMap(k=>r[k].split(' ')).filter(Boolean));
 const names=unique(all.flatMap(grids)).sort();
+opts('issueYear',[['','All years'],...unique(all.map(r=>r.issued.slice(0,4))).reverse()]);
 opts('grid',[['','All grids'],...names]);
 opts('action',[['','All changes'],...unique(all.flatMap(types)).map(t=>[t,labels[t]])]);
-const selected=()=>all[+$('notice').value];
+const selected=()=>$('notice').value===''?null:all[+$('notice').value];
 const project=([lon,lat])=>[+(310+(lon+62)*46).toFixed(2),+(285-(lat-46.5)*66).toFixed(2)];
 const path=points=>'M'+points.map(project).join('L');
 const chart=$('chart');
@@ -29,15 +29,24 @@ for(const land of coast)draw(chart,'path',{d:path(land)+'Z',fill:'#75b7ac'});
 for(const [s,x,y] of [['Québec',-65.4,50.28],['N.B.',-66.2,46.62],['P.E.I.',-63.12,46.29],['Nova Scotia',-63.8,45.11],['N.L.',-56.55,48.53],['Gulf of',-60.5,48.23],['St. Lawrence',-60.5,47.92],['Atlantic Ocean',-59,44]]){
  const [a,b]=project([x,y]);draw(chart,'text',{x:a,y:b,fill:'#fff','text-anchor':'middle',stroke:'#0b4357','stroke-width':4,'paint-order':'stroke','font-weight':600,'font-size':17},s);
 }
+const base=chart.cloneNode(true);
+base.removeAttribute('id');
+base.setAttribute('aria-label','Coastline and all available GPX tracks from the selected DFO notice');
+function boundaries(svg,r) {
+  for(const k of r.lines||[]) draw(svg,'path',{d:path(geom[k]),stroke:'#ffb07f',fill:'none','stroke-width':3,'stroke-linejoin':'round'});
+}
 const overlay=draw(chart,'g',{});
 let matches=[];
 function select(r){$('notice').value=all.indexOf(r);show()}
 function filter(target=selected()){
  const code=$('grid').value,kind=$('action').value;
- matches=all.filter(r=>(!code||grids(r).includes(code))&&(!kind||types(r).includes(kind)));
- opts('notice',matches.map(r=>[all.indexOf(r),date(r.issued)+' · '+types(r).map(t=>labels[t]).join(' + ')]));
+ matches=all.filter(r=>matchesNotice(r,code,kind,$('issueYear').value));
+ const relevant=r=>code?forGrid(r,code):types(r);
+ $('actionLabel').textContent=code?'Change for '+code:'Type of change';
+ opts('notice',matches.map(r=>[all.indexOf(r),date(r.issued)+' · '+relevant(r).map(t=>labels[t]).join(' + ')]));
  $('notice').disabled=!matches.length;
  $('export').disabled=!matches.length;
+ $('follow').hidden=!code||!matches.length;
  $('season').replaceChildren();
  let month,group;
  for(const r of matches){
@@ -45,8 +54,8 @@ function filter(target=selected()){
    month=r.issued.slice(0,7);group=node('div');const row=node('div');
    row.append(node('strong',date(r.issued).split(' ')[0]+' '+month.slice(0,4)),group);$('season').append(row)
   }
-  const title=date(r.issued)+' · '+types(r).map(t=>labels[t]).join(', ');
-  const b=node('button',r.issued.slice(-2),types(r).length>1?'multiple':'');
+  const title=date(r.issued)+' · '+relevant(r).map(t=>labels[t]).join(', ');
+  const b=node('button',r.issued.slice(-2),relevant(r).length>1?'multiple':'');
   b.setAttribute('aria-label',title);b.title=title;b.dataset.id=all.indexOf(r);
   b.onclick=()=>{select(r);$('notice').focus()};group.append(b)
  }
@@ -61,7 +70,7 @@ function show(){
  $('review').textContent='';$('extent').textContent='';$('source').hidden=!matches.length;$('gpx').hidden=true;
  if(!matches.length)return;
  for(const b of $('season').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.id===$('notice').value);
- for(const k of r.lines||[])draw(overlay,'path',{d:path(geom[k]),stroke:'#ffb07f',fill:'none','stroke-width':3,'stroke-linejoin':'round'});
+ boundaries(overlay,r);
  $('extent').textContent=r.lines?.length?r.lines.length+' mapped track segment'+(r.lines.length===1?'':'s')+' in this file.':'No fishing boundary tracks mapped for this notice. See the source for details.';
  for(const t of types(r)){
   const codes=(r[t+'_grids']||'').split(' ').filter(Boolean);
@@ -84,16 +93,50 @@ function show(){
 const ranks=names.map(c=>[c,all.filter(r=>grids(r).includes(c)).length]).sort((a,b)=>b[1]-a[1]);
 for(const [c,n]of ranks.slice(0,12)){
  const b=node('button');b.append(lines(node('strong',c),node('span',n)),fill(100*n/ranks[0][1]));
- b.onclick=()=>{$('grid').value=c;$('action').value='';filter(null);$('grid').focus()};$('common').append(b)
+ b.onclick=()=>{$('issueYear').value='';$('grid').value=c;$('action').value='';filter(null);$('grid').focus()};$('common').append(b)
 }
 $('coverage').textContent=all.length+' notices, '+names.length+' named grids and '+all.filter(r=>r.lines?.length).length+' mapped files. Index checked '+date(WHALES.checked)+'. Grid mentions come from notice headings, with flagged corrections checked against the document.';
-$('grid').onchange=$('action').onchange=()=>filter();
+$('issueYear').onchange=$('grid').onchange=$('action').onchange=()=>filter();
 $('notice').onchange=show;
 $('before').onclick=()=>select(matches[matches.indexOf(selected())-1]);
 $('after').onclick=()=>select(matches[matches.indexOf(selected())+1]);
-function story(day){$('grid').value='';$('action').value='';filter(all.find(r=>r.issued===day))}
+function story(day){$('issueYear').value='';$('grid').value='';$('action').value='';filter(all.find(r=>r.issued===day))}
 $('weather').onclick=()=>story('2026-04-29');
 $('multi').onclick=()=>story('2026-10-08');
 $('clear').onclick=()=>story(selected()?.issued);
-$('export').onclick=()=>{const fields=['issued','notice_type','temporary_grids','seasonal_grids','revocation_grids','planned_revocation_grids','source_url','gpx','review'];download('whale-notices.csv',[fields,...matches.map(r=>fields.map(k=>r[k]))])};
+$('export').onclick=()=>{const fields=['issued','selected_grid','selected_grid_action','notice_type','temporary_grids','seasonal_grids','revocation_grids','planned_revocation_grids','source_url','gpx','review'];download('whale-notices.csv',[fields,...matches.map(r=>{
+  const code=$('grid').value;
+  const row={...r,selected_grid:code,selected_grid_action:code?forGrid(r,code).join('|'):''};
+  return fields.map(k=>row[k]);
+ })])};
 story('2026-04-29');
+
+function focusArchive() {
+ $('archive').focus({preventScroll:true});
+ $('archive').scrollIntoView({block:'start'});
+}
+setup({
+ notices:all,
+ map:r=>{
+   const svg=base.cloneNode(true);
+   boundaries(svg,r);
+   return svg;
+ },
+ inspect:(year,code,r)=>{
+   $('issueYear').value=year;
+   $('grid').value=code;
+   $('action').value='';
+   filter(r);
+   focusArchive();
+ },
+ archive:()=>{story(selected()?.issued);focusArchive();}
+});
+$('follow').onclick=()=>{
+ const code=$('grid').value;
+ if(!code || !matches.length) return;
+ const r=selected(), year=r.issued.slice(0,4);
+ const items=seasons(all).get(year).get(code);
+ const item=items.find(i=>i.record===r);
+ location.hash=new URLSearchParams({grid:code,year,view:'replay',notice:item.id}).toString();
+ $('voyage').scrollIntoView({block:'start'});
+};

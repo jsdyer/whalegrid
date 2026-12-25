@@ -1,12 +1,104 @@
 <!doctype html>
-<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Whale Grid | Explore Atlantic right whale fishing notices</title><link rel="stylesheet" href="./style.css"><script defer src="./data.js"></script><script defer src="./app.js"></script></head>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Replay Atlantic right whale fishing notices · Whale Grid</title><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./replay.css"><script src="./data.js"></script><script type="module" src="./app.js"></script></head>
 <body><header><div class="wrap"><div class="mast"><a href="https://coolcode.ca/">CoolCode.ca</a><span>Atlantic waters &nbsp; / &nbsp; Ocean life</span></div>
 <h1>Whale Grid</h1>
-<p class="intro">When the rules change to protect North Atlantic right whales, which fishing areas are affected? Step through a season of Canadian notices and watch the outlines change.</p><small>No account · No tracking · Official sources</small></div></header>
+<p class="intro">Follow one patch of ocean through a season of right whale fishing notices.</p><small data-coolcode-commitments>No account · No tracking · Official sources</small></div></header>
 <main><noscript>Enable JavaScript for the map and timeline. Original notices are linked below.</noscript>
-<p class="highlight"><strong>Historical explorer only.</strong> For fishing decisions, check the <a href="https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/index-eng.html">current DFO notices</a> and the orders for your region. Official orders take precedence.</p>
-<div class="controls"><label>Notice date<select id="notice"></select></label><label>Grid code<select id="grid"></select></label><label>Type of change<select id="action"></select></label></div>
-<div class="tags"><button id="before">← Previous</button><button id="after">Next →</button><button id="weather">A five-day weather delay</button><button id="multi">Closing here, reopening there</button><button id="clear">Clear filters</button></div>
+<p class="caution">Historical replay · For fishing decisions, check <a href="https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/index-eng.html">current DFO notices</a> and official orders.</p>
+<div id="voyage" hidden>
+  <div class="wheelhouse">
+    <div class="porthole">
+      <svg id="ocean" viewBox="0 0 540 318" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="sunrise" x2="0" y2="1">
+            <stop stop-color="#64d8d5"/><stop offset="1" stop-color="#fff1bd"/>
+          </linearGradient>
+          <linearGradient id="water" x2="0" y2="1">
+            <stop stop-color="#078f9a"/><stop offset="1" stop-color="#0c4265"/>
+          </linearGradient>
+        </defs>
+        <path fill="url(#sunrise)" d="M0 0h540v145H0z"/>
+        <circle fill="#ffe29a" cx="400" cy="88" r="65"/>
+        <path d="M24 32h45m-21 10h75m156 44h62m-39-9h93m45-25h68" stroke="#fffadf" stroke-width="5" stroke-linecap="round" opacity=".72"/>
+        <path fill="#719f98" d="M0 90 93 59l53 16 52 32 97 8 42 30H0Z"/>
+        <path fill="#305967" d="M0 71 59 87l42 35 157 23H0Z"/>
+        <path fill="#154659" d="M332 146l84-19 48-6 37-16 39 7v38Z"/>
+        <g stroke="#17344c" stroke-width="2.5" stroke-linejoin="round">
+          <path fill="#fffbdd" d="M461 63h14l6 58h-26Z"/>
+          <path fill="#f56941" stroke="none" d="M460 76h16l2 17h-20Z"/>
+          <path fill="#fab548" d="M461 62v-12h14v12Z"/>
+          <path fill="#cd4835" d="M456 50l12-10 12 10Zm1 12h22v4h-22Z"/>
+          <path fill="#152d40" d="M466 119v-10h5v10"/>
+          <path d="M444 95h-27m31-20h-10" fill="none" stroke="#fff5b7" stroke-width="4"/>
+          <path d="M288 34q8 0 11 6 5-9 15-7m-50 14 8 4 9-7" fill="none" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <path fill="url(#water)" d="M0 138h540v180H0z"/>
+        <path d="M322 149h110m-53 11h89m-87 14h35M37 157h79M10 169h33M476 226h27M39 270h36" stroke="#fdf0b8" stroke-linecap="round" stroke-width="4" opacity=".8"/>
+        <g id="whale">
+          <g fill="none" stroke="#f4ffff" stroke-linecap="round">
+            <path d="M183 135Q156 69 134 79m49 56q24-66 49-59" stroke-width="8"/>
+            <path d="M173 128q-32-35-48-31m69 31q25-38 42-35" stroke-width="4"/>
+            <path d="M148 64l-6-5m-22 12-6 3m113-15 5-5m18 21 6 2" stroke-width="5"/>
+          </g>
+          <path d="M45 219q6-34 41-55Q143 131 214 129c65-1 95 23 134 49 26 18 54 27 91 24 29-2 53-8 72-20-22 38-77 55-140 71-65 16-181 25-247 4-38-12-68-29-79-38Z" fill="#0b243d"/>
+          <path d="M52 207q48-62 162-70c69 1 120 65 200 72" stroke="#36526a" stroke-linecap="round" stroke-width="6" fill="none"/>
+          <path d="M46 215q44-45 96-1 17 14 39 18-47 9-86 0Z" fill="#2b465b"/>
+          <path d="M49 211q48-44 103 3" fill="none" stroke="#b2bfae" stroke-width="3"/>
+          <path d="M68 185q10-10 17-8l9-8 9 4-13 10-14 6Zm39-19 6-9 17 1 3 8-11 1-6 4Zm30 14 9-8 12 5-9 7Zm-42 43 12-5 5 5 11-2 6 7-23 1Z" fill="#e8e0b5"/>
+          <circle cx="177" cy="207" r="8" fill="#42617a"/><circle cx="177" cy="207" r="5" fill="#020c18"/><circle cx="179" cy="205" r="2" fill="white"/>
+          <path d="M222 214q22 45 74 55c23 4 32-8 18-19-22-21-47-32-64-39" fill="#112e49" stroke="#0b243d" stroke-width="3"/>
+        </g>
+        <g fill="none" stroke-linecap="round" stroke-width="5">
+          <path d="M0 224q30-9 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0v94H0Z" stroke-width="0" fill="#0b6480" opacity=".58"/>
+          <path d="M19 226q24-10 49 0t49 0 49 0m140-4q24-10 49 0t49 0 49 0 49 0M157 267h44m217-16h55M84 244h32" stroke="#91e4d4"/>
+          <path d="M57 292h76m122-5h17m17 0h57m107 5h55M6 248h30" stroke="#53b6bb"/>
+        </g>
+      </svg>
+      <div id="atlas" hidden></div>
+      <div class="film-label" id="scene-label">North Atlantic right whale · Illustration</div>
+    </div>
+    <div class="console">
+      <div class="course">
+        <label>Grid <select id="area"></select></label>
+        <label>Year <select id="year"></select></label>
+        <button id="shuffle">Surprise me</button>
+      </div>
+      <p id="fallback" role="status" hidden></p>
+      <h2 id="question"></h2>
+      <div id="ask">
+        <p>A grid is a patch of ocean. A single notice can limit fishing here and lift a restriction somewhere else.</p>
+        <div id="choices" aria-labelledby="question" role="group"></div>
+        <button class="minor" id="skip">Show the calendar →</button>
+      </div>
+      <div id="answer" hidden>
+        <p id="finding" role="status"></p>
+        <p id="context"></p>
+        <div id="calendar" aria-label="Publication dates" role="group"></div>
+        <div id="transport">
+          <button id="run">▶ Play season</button>
+          <button id="back" aria-label="Previous publication">←</button><button id="forward" aria-label="Next publication">→</button>
+          <button class="minor" id="next-round">Next →</button>
+        </div>
+      </div>
+    </div>
+    <div class="detail">
+      <p id="event" aria-live="polite"></p>
+      <p id="timing"></p>
+      <div class="references" hidden>
+        <a id="read">DFO notice ↗</a><button class="minor" id="inspect">Inspect map ↓</button>
+      </div>
+    </div>
+  </div>
+  <div class="route">
+    <a href="#archive" id="see-all">Browse all notices ↓</a>
+    <button id="share">Copy link</button><button class="minor" id="retry" hidden>Guess again</button>
+    <span id="copied" role="status"></span>
+  </div>
+</div>
+<h2 id="archive" tabindex="-1">Explore the notices</h2>
+<p class="note">Pick a grid to see only changes that name it. The map and annexes show the whole notice.</p>
+<div class="controls"><label>Publication year<select id="issueYear"></select></label><label>Notice date<select id="notice"></select></label><label>Grid code<select id="grid"></select></label><label><span id="actionLabel">Type of change</span><select id="action"></select></label></div>
+<div class="tags"><button id="before">← Previous</button><button id="after">Next →</button><button id="follow" hidden>Replay this grid ↑</button><button id="weather">A five-day weather delay</button><button id="multi">Closing here, reopening there</button><button id="clear">Clear filters</button></div>
 <p id="count" class="note" role="status"></p>
 <div class="split"><section class="sea"><div class="line"><h2 id="result" aria-live="polite"></h2><span>Atlantic Canada</span></div>
 <svg id="chart" viewBox="0 0 620 570" role="img" aria-label="DFO fishing boundary tracks for this notice, with approximate coastline"></svg>
@@ -19,13 +111,13 @@
 <div class="tags"><a id="source">Read the DFO notice ↗</a><a id="gpx">Original GPX</a></div>
 <p class="note">A grid is a named patch of water. A rule can cover only part of it. Some gear has to be removed by a deadline and new sets can be prohibited earlier. Check the annexes for exceptions by gear and fishery.</p></section></div>
 <section><span class="eyebrow">The season in dates</span><h2>When did the notices come in?</h2>
-<p>Each square represents one published notice. Dark squares mark notices that mention several kinds of change. Choose a square to open that date.</p>
+<p>Each square represents one published notice. Dark squares mark several changes in the selection. Choose a square to open that date.</p>
 <div id="season"></div><div class="tags"><button id="export">Save matching notices · CSV</button></div>
 </section>
 <section><h2>Which grids keep coming up?</h2><p>Ranked by the number of distinct notices naming a grid across this archive. Choose a grid to see its history. Area-wide notices may leave out grid codes.</p><div id="common"></div>
 <p class="note">A mention can signal a new restriction, an extension to the end of the season or a revocation. Frequent mentions cannot establish how many whales were present or how many days fishing was restricted.</p></section>
 <details open><summary>How to read the archive</summary><p id="coverage"></p>
-<p>The date at the top is the publication date. A time in the notice is shown only for recognized blocks that state when a prohibition will commence. Older and newly listed grids can appear in the same annex. Confirm effective times, revocations and conditions against the linked document. Planned revocations are separate from announced revocations.</p>
+<p>Each calendar tile counts a separate notice naming the selected grid in its heading. A repeated mention in an annex does not add a tile. Replay steps through these publication dates at equal speed. Limit means a temporary restriction, Season a seasonal restriction, Lift a revocation and Planned a proposed revocation. It does not measure how long a restriction lasted. Dates above the map are publication dates. A time in the notice is shown only for recognized blocks that state when a prohibition will commence. Older and newly listed grids can appear in the same annex. Confirm effective times, revocations and conditions against the linked document. Planned revocations are separate from announced revocations.</p>
 <p>The map uses fishing track segments in Fisheries and Oceans Canada’s GPX downloads. It omits navigational measures, individual points and places outside the chart. Shoreline adapted from <a href="https://www.naturalearthdata.com/">Natural Earth</a>. Straight segments and simplified coastlines are approximate.</p>
 <a href="https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/index-eng.html">Fisheries and Oceans Canada index</a> · <a href="https://github.com/jsdyer/whalegrid/tree/main/captures">Source records and archives</a></details>
-</main><footer class="wrap"><p>By Jeffrey Dyer · Independent adaptation. No government endorsement. All selections stay in your browser.</p><a href="https://coolcode.ca/trawldeck/">Explore fishing activity with Trawl Deck</a></footer></body></html>
+</main><footer class="wrap"><p>By Jeffrey Dyer · Independent adaptation. No government endorsement. The replay link includes the grid, year and view in the URL fragment. Guesses stay in this tab.</p><a href="https://coolcode.ca/trawldeck/">Explore fishing activity with Trawl Deck</a></footer></body></html>

@@ -20,7 +20,7 @@ with tempfile.TemporaryDirectory() as t, sync_playwright() as p:
         tab=b.new_page(viewport={'width':w,'height':880})
         tab.on('pageerror',lambda e:errors.append(str(e)))
         tab.route('**/assets/tool-metrics.js',lambda route:route.fulfill(content_type='application/javascript',body=''))
-        tab.goto(f'http://127.0.0.1:{http.server_port}/{slug}/')
+        tab.goto(f'http://127.0.0.1:{http.server_port}/{slug}/#grid=GZ40&year=2026&view=guess')
         assert not errors,errors
         assert tab.locator('h1').is_visible()
         control=tab.locator('#'+cfg['selector'])
@@ -36,6 +36,39 @@ with tempfile.TemporaryDirectory() as t, sync_playwright() as p:
         assert tab.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(slug,w,'selection')
         assert not errors,errors
         assert result.inner_text().strip() and 'NaN' not in result.inner_text()
+        tab.locator('#choices button').last.press('Enter')
+        assert 'You got it' in tab.inner_text('#finding')
+        assert tab.locator('#calendar button').count()>=9
+        assert 'June 6' in tab.inner_text('#timing')
+        assert 'view=replay' in tab.url and 'guess=' not in tab.url
+        tab.click('#forward')
+        assert tab.is_hidden('#ocean') and tab.is_visible('#atlas svg')
+        assert 'Revocation' in tab.inner_text('#event')
+        assert tab.get_attribute('#read','href').endswith('0617-eng.html')
+        tab.reload()
+        tab.wait_for_selector('#atlas svg')
+        assert 'Jun 17' in tab.inner_text('#event')
+        assert tab.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+        tab.click('#inspect')
+        assert tab.input_value('#grid')=='GZ40' and '17' in result.inner_text()
+        tab.select_option('#action','seasonal')
+        assert tab.is_disabled('#export') and tab.is_disabled('#notice')
+        tab.select_option('#action','revocation')
+        assert tab.locator('#notice option').count()>=4
+        with tab.expect_download() as download:
+            tab.click('#export')
+        records=download.value.path().read_text().splitlines()
+        assert all('"GZ40","revocation"' in row for row in records[1:])
+        tab.click('#follow')
+        tab.wait_for_selector('#calendar button[aria-pressed="true"]')
+        tab.click('#next-round')
+        assert 'HE48' in tab.inner_text('#question')
+        tab.click('#skip')
+        assert tab.is_visible('#ocean') and tab.is_hidden('#atlas')
+        tab.select_option('#area','GV38')
+        tab.locator('#calendar button').filter(has_text='Oct 22').click()
+        assert 'Planned revocation' in tab.inner_text('#event')
+        assert not errors,errors
         tab.screenshot(path=out/f'{slug}-{w}.png')
         tab.close()
     b.close()

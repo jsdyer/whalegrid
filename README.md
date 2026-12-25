@@ -5,12 +5,22 @@ By Jeffrey Dyer
 Follow Atlantic right whale fishery notices. Explore which areas were named in closures, reopenings and other changes during the season.
 
 <!-- coolcode:guide -->
-Choose a notice with several actions and compare the grid codes for each. Check the original notice for effective times and affected gear. Always use current DFO directions.
+Guess how many notices named GZ40 in 2026. Play the nine publication dates to find five temporary restrictions and four revocations. Choose June 3 and compare the listed June 6 start. Inspect map opens the full notice and its GPX boundaries. Check current DFO orders for fishing decisions.
 <!-- /coolcode:guide -->
 
 ## Sources and interpretation
 
 Adapted from Fisheries and Oceans Canada’s [Atlantic right whale notice index](https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/index-eng.html) and linked notices. This is an independent historical explorer. Use current orders and official navigation products for operational decisions.
+
+## Replay a season
+
+[Try GZ40](https://coolcode.ca/whalegrid/#grid=GZ40&year=2026&view=guess) or [open the calendar](https://coolcode.ca/whalegrid/#grid=GZ40&year=2026&view=replay). The archived headings name this grid on June 3 and 17, July 8, August 10, 13 and 31, September 15 and 28 and November 2. [June 3](https://www.dfo-mpo.gc.ca/fisheries-peches/commercial-commerciale/atl-arc/narw-bnan/2026/0603-eng.html) announced a June 6 start. A repeated time in the June 4 annex does not create a new calendar entry. A planned revocation stays distinct from an announced one. An area-wide change may name no individual codes.
+
+The replay counts distinct source URLs per publication year and grid. It matches exact tokens within the action’s own list. A notice naming the same grid in two actions counts once and displays both. The calendar, archive control and CSV export now use this same match. In the CSV, `selected_grid_action` applies to the chosen grid. The other action lists describe the entire notice. Click **Replay this grid** for a year of results from any filtered record.
+
+Each replay step represents one publication, with no interpolation or inference about the days in between. Reduced motion changes Play to a manual step. The orange map lines show all attached tracks from the file, which may include other grids. The whale is an illustration. Neither indicates a whale location or verifies which waters a vessel can use. Choose the original DFO notice for scope, gear exceptions and effective times.
+
+The share button copies the selected season, grid and view, plus the notice identifier when a map is open. These are URL fragments. A shared answer omits your guess. The yearly archive may grow as notices arrive.
 
 ## What is covered
 
@@ -30,6 +40,8 @@ Run `python3 build.py` offline to merge historical indexes, retain records that 
 
 
 ## Expand or customize
+
+Edit `featured` in `web/season.mjs` to change the order of the Next button. For example append `'GY40'`. All recorded grids and years are available in the selectors. The replay interval in that file is in milliseconds. Run the offline tests, build, and check the new link and timing before publishing. To use a system browser for the smoke test set `CHROME_BIN` to its executable path.
 
 The website runs locally in the visitor's browser. Public files live in web/. The site's shared navigation and anonymous aggregate counters receive no selected values. The [public dataset](https://coolcode.ca/whalegrid/data.json) is a JSON export of the same values used for the display. See [the last successful check](https://coolcode.ca/whalegrid/status.json) for the UTC check time. Observation dates and report editions are separate.
 

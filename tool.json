@@ -1,7 +1,7 @@
 {
   "id": "whalegrid",
   "title": "Whale Grid",
-  "description": "Follow Atlantic right whale fishery notices. Explore which areas were named in closures, reopenings and other changes during the season.",
+  "description": "Pick an Atlantic fishing grid, guess how often it appeared in right whale notices and replay the season on a calendar and map.",
   "category": "places",
   "tags": [
     "right",
@@ -12,7 +12,12 @@
     "DFO",
     "grid",
     "lobster",
-    "crab"
+    "crab",
+    "North Atlantic right whale",
+    "Gulf of St. Lawrence",
+    "fishing notices",
+    "replay",
+    "quiz"
   ],
   "icon": "anchor",
   "url": "/whalegrid/",
