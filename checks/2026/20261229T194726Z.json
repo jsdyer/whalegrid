@@ -1,0 +1,9 @@
+{
+  "checked_at": "2026-12-29T19:47:27+00:00",
+  "started_at": "2026-12-29T19:47:26+00:00",
+  "source_scope": "Fisheries and Oceans Canada publishes dated notices, grid references and selected boundary files.",
+  "programs": [
+    "refresh.py"
+  ],
+  "sha256": "93f96ef186cfb822c1cf64b6b8cd85e15d4f12feba7faaba392125777872aa16"
+}
